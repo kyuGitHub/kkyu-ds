@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KKYU Design System — Principle</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  /* ===== Principle-specific ===== */
+  .principle-hero {
+    padding: 64px 0 80px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+  .principle-hero h1 {
+    margin: 12px 0 0;
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .principle-hero h1 .accent {
+    background: linear-gradient(180deg, var(--blue-500), var(--navy-800));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .principle-hero .quote {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 24px;
+    position: relative;
+  }
+  .principle-hero .quote::before {
+    content: "“";
+    position: absolute;
+    top: -8px; left: 14px;
+    font-size: 64px;
+    color: var(--blue-300);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .principle-hero .quote p {
+    margin: 18px 0 12px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--fg);
+  }
+  .principle-hero .quote .by {
+    font-size: 12px;
+    color: var(--fg-subtle);
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+  }
+
+  /* Six principles list */
+  .principle-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .principle-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 320px;
+    gap: 48px;
+    padding: 56px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .principle-row:last-child { border-bottom: 0; }
+  .p-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue-600);
+    letter-spacing: 0.1em;
+    padding-top: 6px;
+  }
+  .p-content h3 {
+    margin: 0 0 4px;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  .p-content .ko {
+    font-size: 13px;
+    font-family: var(--font-mono);
+    color: var(--blue-600);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .p-content p {
+    margin: 0 0 16px;
+    font-size: 16px;
+    color: var(--fg-muted);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+  .p-content .check-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .p-content .check-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--fg);
+  }
+  .p-content .check-list li.do::before {
+    content: "✓";
+    color: var(--success);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .p-content .check-list li.dont::before {
+    content: "✕";
+    color: var(--error);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .p-visual {
+    aspect-ratio: 4 / 3;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Visual 1 — Clarity (centered single pill) */
+  .visual-clarity {
+    background: linear-gradient(180deg, #f7fbfd, #eaf3f8);
+    display: grid;
+    place-items: center;
+  }
+  .visual-clarity .pill-big {
+    width: 70%;
+    height: 28%;
+    background: var(--blue-500);
+    border-radius: 999px;
+    box-shadow: var(--sh-brand);
+  }
+
+  /* Visual 2 — Consistency (stack) */
+  .visual-consistency {
+    background: #eef5fa;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+  }
+  .visual-consistency .row {
+    height: 14%;
+    border-radius: 999px;
+  }
+  .visual-consistency .row:nth-child(1) { background: var(--navy-900); }
+  .visual-consistency .row:nth-child(2) { background: var(--navy-700); }
+  .visual-consistency .row:nth-child(3) { background: var(--blue-500); }
+  .visual-consistency .row:nth-child(4) { background: var(--blue-300); }
+  .visual-consistency .row:nth-child(5) { background: var(--blue-100); }
+
+  /* Visual 3 — Depth (perspective stack) */
+  .visual-depth {
+    background: radial-gradient(circle at 50% 30%, #f0f7fb, #d6e8f1);
+    display: grid;
+    place-items: center;
+    perspective: 800px;
+  }
+  .visual-depth .deck {
+    width: 70%;
+    height: 60%;
+    position: relative;
+    transform: rotateX(40deg);
+  }
+  .visual-depth .deck .layer {
+    position: absolute;
+    left: 0; right: 0;
+    height: 28%;
+    border-radius: 999px;
+    box-shadow: 0 8px 16px rgba(2, 46, 64, 0.15);
+  }
+  .visual-depth .deck .layer:nth-child(1){ top: 0%;  background: var(--navy-900); }
+  .visual-depth .deck .layer:nth-child(2){ top: 30%; background: var(--blue-600); }
+  .visual-depth .deck .layer:nth-child(3){ top: 60%; background: var(--blue-300); }
+
+  /* Visual 4 — Accessibility (contrast bars) */
+  .visual-a11y {
+    background: var(--gray-900);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+  }
+  .visual-a11y .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .visual-a11y .swatch {
+    width: 32px; height: 32px; border-radius: 8px;
+  }
+
+  /* Visual 5 — Honest (cards w/ real text) */
+  .visual-honest {
+    background: #eef5fa;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+  .visual-honest .mini-card {
+    width: 80%;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 14px 16px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .visual-honest .mini-card .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--blue-600);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .visual-honest .mini-card .val {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* Visual 6 — Restraint (whitespace + single dot) */
+  .visual-restraint {
+    background: white;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+  }
+  .visual-restraint .dot {
+    width: 24%;
+    aspect-ratio: 1;
+    background: var(--blue-500);
+    border-radius: 999px;
+  }
+
+  /* Footer nav */
+  .pager {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .pager a:hover { border-color: var(--blue-300); transform: translateY(-2px); }
+  .pager a .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg-subtle);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .pager a .ttl {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .pager a.next { text-align: right; align-items: flex-end; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ Sidebar (same as overview) ============ -->
+  <aside class="sidebar">
+    <a href="index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 36 36" fill="none">
+        <rect x="3"  y="4"  width="30" height="4" rx="2" fill="#0a1840"/>
+        <rect x="3"  y="9"  width="30" height="4" rx="2" fill="#152f7c"/>
+        <rect x="3"  y="14" width="30" height="4" rx="2" fill="#1e40af"/>
+        <rect x="3"  y="19" width="30" height="4" rx="2" fill="#5b7ad0"/>
+        <rect x="3"  y="24" width="30" height="4" rx="2" fill="#b7c5ee"/>
+        <rect x="3"  y="29" width="30" height="4" rx="2" fill="#dbe3f7"/>
+      </svg>
+      <div class="brand-name">
+        <strong>KKYU</strong>
+        <span>Design System</span>
+      </div>
+    </a>
+
+    <nav class="nav-section">
+      <h6>Getting Started</h6>
+      <a class="nav-item" href="index.html"><span class="dot"></span>Overview</a>
+      <a class="nav-item active" href="principle.html"><span class="dot"></span>Principle</a>
+      <a class="nav-item" href="foundation.html"><span class="dot"></span>Foundation</a>
+      <a class="nav-item" href="components.html"><span class="dot"></span>Components</a>
+    </nav>
+
+    <nav class="nav-section">
+      <h6>Principle</h6>
+      <a class="nav-item" href="#p1"><span class="dot"></span>01 — Clarity</a>
+      <a class="nav-item" href="#p2"><span class="dot"></span>02 — Consistency</a>
+      <a class="nav-item" href="#p3"><span class="dot"></span>03 — Depth</a>
+      <a class="nav-item" href="#p4"><span class="dot"></span>04 — Accessibility</a>
+      <a class="nav-item" href="#p5"><span class="dot"></span>05 — Honest</a>
+      <a class="nav-item" href="#p6"><span class="dot"></span>06 — Restraint</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      v1.0.0 · Updated May 24, 2026<br/>
+      Built with Pretendard · MIT License
+    </div>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs">
+        <span>KKYU</span>
+        <span class="sep">/</span>
+        <strong>Principle</strong>
+      </div>
+      <div class="top-actions">
+        <span class="kbd">⌘ K</span>
+        <span style="font-size:12px;color:var(--fg-subtle);">to search</span>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ===== Hero ===== -->
+      <section class=”principle-hero”>
+        <div class=”eyebrow”>Principle / 원칙</div>
+        <h1>
+          결정의 순간,<br/>
+          돌아갈 수 있는<br/>
+          <span class=”accent”>여섯 개의 좌표.</span>
+        </h1>
+        <div class=”quote” style=”max-width:480px;”>
+          <p>
+            “원칙은 정답을 알려주지 않습니다. 다만, 우리가 같은 곳을 바라보고 있는지를 확인하게 해 줍니다.”
+          </p>
+          <div class=”by”>— KKYU 디자인 가이드, 서문</div>
+        </div>
+      </section>
+
+      <!-- ===== Six Principles ===== -->
+      <section class=”principle-list”>
+
+        <!-- 01 Clarity -->
+        <article id=”p1” class=”principle-row reveal”>
+          <div class="p-num">P / 01</div>
+          <div class="p-content">
+            <div class="ko">명확함</div>
+            <h3>Clarity over cleverness.</h3>
+            <p>사용자는 우리의 디자인을 해석할 의무가 없습니다. 의도를 한 번에 전달할 수 없다면, 그 표현은 멋지지 않은 것입니다. 가장 짧은 시선의 이동, 가장 적은 인지 부하를 우선합니다.</p>
+            <ul class="check-list">
+              <li class="do">중요한 정보는 시각 위계의 가장 윗 단계에 둡니다.</li>
+              <li class="do">한 화면에는 단 하나의 Primary 액션만 둡니다.</li>
+              <li class="dont">장식적인 효과로 핵심 정보의 우선순위를 가립니다.</li>
+            </ul>
+          </div>
+          <div class="p-visual visual-clarity">
+            <div class="pill-big"></div>
+          </div>
+        </article>
+
+        <!-- 02 Consistency -->
+        <article id="p2" class="principle-row reveal">
+          <div class="p-num">P / 02</div>
+          <div class="p-content">
+            <div class="ko">일관성</div>
+            <h3>Consistency builds trust.</h3>
+            <p>동일한 의미는 동일한 형태로, 동일한 형태는 동일하게 동작합니다. 사용자가 한 번 학습한 패턴을 시스템 어디서든 그대로 적용할 수 있을 때, 우리의 제품은 신뢰를 얻습니다.</p>
+            <ul class="check-list">
+              <li class="do">간격·색·모서리 값은 정의된 토큰만 사용합니다.</li>
+              <li class="do">유사한 컴포넌트는 같은 인터랙션 패턴을 따릅니다.</li>
+              <li class="dont">화면별로 개별 디자인 규칙을 새로 만듭니다.</li>
+            </ul>
+          </div>
+          <div class="p-visual visual-consistency">
+            <div class="row"></div>
+            <div class="row"></div>
+            <div class="row"></div>
+            <div class="row"></div>
+            <div class="row"></div>
+          </div>
+        </article>
+
+        <!-- 03 Depth -->
+        <article id="p3" class="principle-row reveal">
+          <div class="p-num">P / 03</div>
+          <div class="p-content">
+            <div class="ko">깊이</div>
+            <h3>Depth, not flatness.</h3>
+            <p>겹겹이 쌓인 한 장의 톤은 평면에 공간감을 만듭니다. 색의 농담, 그림자의 부드러움, 모서리의 부피감 — 이 세 가지의 조합으로 사용자는 정보의 우선순위를 직관적으로 파악합니다.</p>
+            <ul class="check-list">
+              <li class="do">3단계 이내의 그림자 토큰으로 위계를 표현합니다.</li>
+              <li class="do">배경 · 카드 · 강조 — 세 개의 톤 레이어를 유지합니다.</li>
+              <li class="dont">필요 없는 곳에 그림자나 그라데이션을 더합니다.</li>
+            </ul>
+          </div>
+          <div class="p-visual visual-depth">
+            <div class="deck">
+              <div class="layer"></div>
+              <div class="layer"></div>
+              <div class="layer"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 Accessibility -->
+        <article id="p4" class="principle-row reveal">
+          <div class="p-num">P / 04</div>
+          <div class="p-content">
+            <div class="ko">접근성</div>
+            <h3>For everyone, by default.</h3>
+            <p>접근성은 별도의 기능이 아닙니다. KKYU의 모든 컴포넌트는 WCAG 2.2 AA 기준을 기본값으로 충족합니다. 색만으로 정보를 전달하지 않고, 키보드만으로도 모든 기능에 도달할 수 있어야 합니다.</p>
+            <ul class="check-list">
+              <li class="do">본문 텍스트는 명도 대비 4.5:1 이상을 유지합니다.</li>
+              <li class="do">모든 인터랙티브 요소에 포커스 인디케이터를 둡니다.</li>
+              <li class="dont">아이콘만으로 핵심 의미를 전달합니다.</li>
+            </ul>
+          </div>
+          <div class="p-visual visual-a11y">
+            <div class="bar"><div class="swatch" style="background:var(--blue-100);"></div>2.1 : 1 — Fail</div>
+            <div class="bar"><div class="swatch" style="background:var(--blue-300);"></div>3.8 : 1 — AA Large</div>
+            <div class="bar"><div class="swatch" style="background:var(--blue-500);"></div>5.2 : 1 — AA Pass</div>
+            <div class="bar"><div class="swatch" style="background:var(--blue-700);"></div>8.1 : 1 — AAA Pass</div>
+          </div>
+        </article>
+
+        <!-- 05 Honest -->
+        <article id="p5" class="principle-row reveal">
+          <div class="p-num">P / 05</div>
+          <div class="p-content">
+            <div class="ko">정직함</div>
+            <h3>Be honest with content.</h3>
+            <p>로렘 입숨은 디자인이 아닙니다. 우리는 가짜 데이터가 아닌 실제 텍스트, 실제 숫자, 실제 길이로 디자인합니다. 콘텐츠의 진실에 가까울수록, 만들어진 화면은 사용자의 손에서도 살아남습니다.</p>
+            <ul class="check-list">
+              <li class="do">예측 가능한 최댓값·최솟값을 모두 검토합니다.</li>
+              <li class="do">한국어와 영어, 숫자가 섞인 실제 사례로 검증합니다.</li>
+              <li class="dont">완벽하게 정돈된 가짜 데이터로 의사결정을 합니다.</li>
+            </ul>
+          </div>
+          <div class="p-visual visual-honest">
+            <div class="mini-card">
+              <div class="label">월간 이용자</div>
+              <div class="val">2,148,392<span style="font-size:12px;color:var(--fg-subtle);font-weight:600;margin-left:6px;">명</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 Restraint -->
+        <article id="p6" class="principle-row reveal" style="border-bottom:0;">
+          <div class="p-num">P / 06</div>
+          <div class="p-content">
+            <div class="ko">절제</div>
+            <h3>One thousand no's for every yes.</h3>
+            <p>화면에 무엇을 더할지보다, 무엇을 덜어낼지를 먼저 고민합니다. 우리의 시스템은 풍부한 가능성을 담고 있지만, 한 화면에서 그것들이 모두 발언할 필요는 없습니다. 비어 있는 공간 또한 디자인입니다.</p>
+            <ul class="check-list">
+              <li class="do">한 컴포지션 안의 강조점은 최대 두 개로 제한합니다.</li>
+              <li class="do">시각적 침묵을 두려워하지 않습니다.</li>
+              <li class="dont">아이콘, 색, 글꼴 가중치를 동시에 모두 사용합니다.</li>
+            </ul>
+          </div>
+          <div class="p-visual visual-restraint">
+            <div class="dot"></div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- ===== Pager ===== -->
+      <div class="pager">
+        <a href="index.html">
+          <span class="label">← 이전</span>
+          <span class="ttl">Overview</span>
+        </a>
+        <a href="foundation.html" class="next">
+          <span class="label">다음 →</span>
+          <span class="ttl">Foundation</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
